@@ -1,0 +1,119 @@
+/* ---------------------------------------------------------------
+   Colours and type live here. Change a value once, it changes everywhere.
+   --------------------------------------------------------------- */
+@font-face {
+  font-family: "Source Serif"; src: url("source-serif.woff2") format("woff2");
+  font-weight: 200 900; font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans"; src: url("source-sans.woff2") format("woff2");
+  font-weight: 200 900; font-display: swap;
+}
+:root {
+  color-scheme: light;   /* same palette on every device, even in dark mode */
+  --paper: #f7f4ec;   /* bone white background */
+  --ink: #20222b;     /* main text */
+  --muted: #5d5b57;   /* secondary text */
+  --line: #d8d2c4;    /* thin rules between rows */
+  --accent: #2340b0;  /* royal blue: links and button */
+  --gold: #b07d12;    /* gold: contours near the cursor, current page (keep as 6-digit hex) */
+  --gold-pale: #e0cfa3; /* contours everywhere else */
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  font: 400 1.125rem/1.55 "Source Sans", system-ui, sans-serif;
+  color: var(--ink);
+}
+/* Matte finish: a faint paper grain. Delete this block for a perfectly flat page. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .08;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 1.4 -.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+#map { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+.wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.5rem; }
+.top a { color: var(--ink); text-decoration: none; padding: .3rem 0; }
+.top nav { display: flex; gap: 1.5rem; }
+.top a:hover, .top a[aria-current] { color: var(--accent); }
+.top a[aria-current] { text-decoration: underline 2px var(--gold); text-underline-offset: .35em; }
+.home-link { font-weight: 600; }
+
+/* Type */
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, .home-link { font-family: "Source Serif", Georgia, serif; }
+h1 { font-weight: 500; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-weight: 600; font-size: 1.5rem; line-height: 1.2; margin-bottom: 1rem; }
+h3 { font-weight: 600; font-size: 1.125rem; line-height: 1.35; }
+.muted { color: var(--muted); }
+
+main { flex: 1; padding-block: clamp(2.5rem, 9vh, 6rem) 5rem; }
+
+/* Home */
+.intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 3rem; }
+.intro > div { max-width: 38rem; }
+.intro p { margin-top: 1.25rem; font-size: 1.25rem; }
+.photo { width: 13rem; aspect-ratio: 4/5; object-fit: cover; border-radius: 3px; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; margin-top: clamp(3.5rem, 10vh, 6rem); }
+
+/* Dated rows, used on Home and CV */
+.rows > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1.25rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.rows dt { color: var(--muted); }
+.pair .rows > div { grid-template-columns: 5.5rem 1fr; }
+
+.list { list-style: none; padding: 0; }
+.list li { padding: .7rem 0; border-top: 1px solid var(--line); }
+.list a { font-weight: 600; }
+
+/* Research */
+.page-head { max-width: 38rem; margin-bottom: 3rem; }
+.page-head p { margin-top: 1rem; }
+.narrow { max-width: 46rem; }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 1rem 2.5rem 1rem 0; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: .25rem; top: .8rem; font-size: 1.5rem; line-height: 1.2; color: var(--accent); }
+details[open] summary::after { content: "\2212"; }
+summary:hover h3 { color: var(--accent); }
+summary h3 { font-family: "Source Serif", Georgia, serif; font-size: 1.25rem; }
+.narrow section + section { margin-top: 3.5rem; }
+.body { padding: 0 2.5rem 1.5rem 0; }
+.body p + p { margin-top: .75rem; }
+
+/* CV */
+.cv section { margin-bottom: 2.75rem; }
+.cv section + section { margin-top: 0; }
+.button { display: inline-block; font-weight: 600; color: var(--paper); background: var(--accent); border-radius: 3px; padding: .5rem 1rem; margin-top: 1.25rem; text-decoration: none; }
+.button:hover { background: var(--ink); }
+.cv .desc { margin-top: .4rem; }
+
+.foot { padding-block: 1.25rem 1.75rem; color: var(--muted); font-size: 1rem; }
+
+@media (max-width: 46rem) {
+  .intro { flex-direction: column-reverse; gap: 2rem; }
+  .photo { width: 9rem; }
+  .pair { grid-template-columns: 1fr; }
+  .cv .rows > div { grid-template-columns: 1fr; }
+}
+
+/* Used if someone prints a page from the browser */
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #444; --line: #bbb; --accent: #000; }
+  body::before, #map, .top nav, .foot, .button { display: none; }
+  body { font-size: 10.5pt; line-height: 1.35; }
+  h1 { font-size: 24pt; } h2 { font-size: 13pt; margin-bottom: .3rem; } h3 { font-size: 10.5pt; }
+  main { padding: 0; } .top { display: none; }
+  .page-head { margin-bottom: 1rem; } .cv section { margin-bottom: 1rem; }
+  .rows > div { padding: .3rem 0; break-inside: avoid; grid-template-columns: 8.5rem 1fr !important; }
+}
