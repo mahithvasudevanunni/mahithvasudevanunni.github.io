@@ -62,12 +62,11 @@ main { flex: 1; padding-block: clamp(2.5rem, 9vh, 6rem) 5rem; }
 .intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 3rem; }
 .intro > div { max-width: 38rem; }
 .intro p { margin-top: 1.25rem; font-size: 1.25rem; }
-/* Portrait: warm monochrome, printed onto the page colour so its pale areas match the page.
-   For the original colours, delete the "filter" line. */
+/* Portrait: in colour, lightly softened and printed onto the page colour so its pale areas match the page. */
 .photo { flex: none; width: 14rem; aspect-ratio: 4/5; isolation: isolate; background: var(--paper); border-radius: 3px; overflow: hidden; }
 .photo img {
   display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
-  filter: grayscale(1) sepia(.24) contrast(.84) brightness(1.2);
+  filter: saturate(.92) contrast(.92) brightness(1.16);
 }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; margin-top: clamp(3.5rem, 10vh, 6rem); }
