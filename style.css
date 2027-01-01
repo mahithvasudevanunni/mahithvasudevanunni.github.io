@@ -14,9 +14,8 @@
   --paper: #f7f4ec;   /* bone white background */
   --ink: #14161c;     /* main text */
   --muted: #45433e;   /* secondary text */
-  --line: #c8c0ad;    /* thin rules between rows */
+  --line: #d0cbc0;    /* thin rules between rows */
   --accent: #1b36a0;  /* royal blue: links and button */
-  --gold: #b07d12;    /* gold: underline on the current page */
 }
 
 * { box-sizing: border-box; }
@@ -32,11 +31,11 @@ body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .08;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 1.4 -.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
 }
-/* Soft glow behind the cursor. Raise or lower the last number in each colour for more or less of it. */
+/* Soft white light behind the cursor. Lower the last number in each colour for less of it. */
 #map {
   position: fixed; left: 0; top: 0; width: 1050px; height: 1050px; z-index: -2; pointer-events: none; will-change: transform;
   background:
-    radial-gradient(closest-side, rgba(232,182,74,.24), rgba(232,182,74,.18) 22%, rgba(232,182,74,.085) 48%, rgba(232,182,74,.025) 74%, rgba(222,172,62,0));
+    radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,.71) 22%, rgba(255,255,255,.34) 48%, rgba(255,255,255,.1) 74%, rgba(255,255,255,0));
 }
 
 .wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
@@ -49,7 +48,7 @@ a:hover { text-decoration-thickness: 2px; }
 .top a { color: var(--ink); text-decoration: none; padding: .3rem 0; }
 .top nav { display: flex; gap: 1.5rem; }
 .top a:hover, .top a[aria-current] { color: var(--accent); }
-.top a[aria-current] { text-decoration: underline 2px var(--gold); text-underline-offset: .35em; }
+.top a[aria-current] { text-decoration: underline 2px var(--accent); text-underline-offset: .35em; }
 .home-link { font-weight: 600; }
 
 /* Type */
@@ -122,7 +121,7 @@ summary h3 { font-family: "Source Serif", Georgia, serif; font-size: 1.25rem; }
 /* Used if someone prints a page from the browser */
 @media print {
   :root { --paper: #fff; --ink: #000; --muted: #444; --line: #bbb; --accent: #000; }
-  body::before, #map, .top nav, .foot, .button { display: none; }
+  body::before, canvas, .top nav, .foot, .button { display: none; }
   body { font-size: 10.5pt; line-height: 1.35; }
   h1 { font-size: 24pt; } h2 { font-size: 13pt; margin-bottom: .3rem; } h3 { font-size: 10.5pt; }
   main { padding: 0; } .top { display: none; }
