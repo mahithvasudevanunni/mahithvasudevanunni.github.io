@@ -78,6 +78,15 @@ function findText() {
     if (b.width && b.bottom > 0 && b.top < H)
       v.fillRect((b.left - 8) / k, (b.top - 4) / k, (b.width + 16) / k, (b.height + 8) / k);
   }
+  // Around the portrait the lines fade out gradually, so none run straight into its edge.
+  const photo = document.querySelector(".photo");
+  if (photo) {
+    const b = photo.getBoundingClientRect();
+    v.globalAlpha = .3;
+    for (let pad = 75; pad >= 5; pad -= 10)
+      v.fillRect((b.left - pad) / k, (b.top - pad) / k, (b.width + 2 * pad) / k, (b.height + 2 * pad) / k);
+    v.globalAlpha = 1;
+  }
 }
 
 function shapeLandscape() {
@@ -122,7 +131,7 @@ function draw() {
   ctx.lineWidth = 1.3; ctx.strokeStyle = g; ctx.stroke(path);
 
   // Quieten everything behind the text.
-  ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = .78;
+  ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = .85;
   ctx.drawImage(veil, 0, 0, W, H);
   ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
 }

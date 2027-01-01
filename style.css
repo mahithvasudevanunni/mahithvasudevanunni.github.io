@@ -63,7 +63,9 @@ main { flex: 1; padding-block: clamp(2.5rem, 9vh, 6rem) 5rem; }
 .intro > div { max-width: 38rem; }
 .intro p { margin-top: 1.25rem; font-size: 1.25rem; }
 /* Portrait: in colour, lightly softened and printed onto the page colour so its pale areas match the page. */
-.photo { flex: none; width: 14rem; aspect-ratio: 4/5; isolation: isolate; background: var(--paper); border-radius: 3px; overflow: hidden; }
+.photo { flex: none; width: 14rem; aspect-ratio: 4/5; isolation: isolate; background: var(--paper); border-radius: 6px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(70,52,20,.08), 0 16px 38px -10px rgba(70,52,20,.28);   /* soft, warm shadow */
+}
 .photo img {
   display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
   filter: saturate(.92) contrast(.92) brightness(1.16);
